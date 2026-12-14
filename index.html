@@ -1,237 +1,367 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>TamayoDev | Servidores de Discord & Desarrollo Web</title>
-    <meta name="description" content="Servidores de Discord de alto rendimiento y desarrollo web profesional por TamayoDev.">
-    <meta name="author" content="Marlon Tamayo">
-
-    <!-- INTEGRACIÓN PWA -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#5865F2">
-
-    <!-- TIPOGRAFÍAS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-
-    <!-- ICONOS FONT AWESOME -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- HOJA DE ESTILOS -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="TamayoDev System: desarrollo web, sistemas y soluciones profesionales para comunidades digitales.">
+  <title>TAMAYODEV SYSTEM | Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <!-- 1. SPLASH SCREEN (INTRO LOADER) -->
-    <div id="intro-screen">
-        <div class="intro-content">
-            <h1 class="logo-siglas"><span class="brand-t">T</span>-<span class="brand-dev">DEV</span></h1>
-            <div class="loader-bar"></div>
-        </div>
+  <!-- PANTALLA DE CARGA (SPLASH SCREEN - 5 SEGUNDOS) -->
+  <div class="splash-screen" id="splash-screen" aria-hidden="true">
+    <div class="splash-grid"></div>
+    <div class="splash-inner">
+      <div class="splash-emblem"><span>T</span><small>DEV SYSTEM</small></div>
+      <div class="splash-status">
+        <span class="live-dot"></span>
+        <span data-i18n="splashText">INICIALIZANDO SISTEMA...</span>
+      </div>
+      <div class="splash-bar"><div class="splash-progress" id="splash-progress"></div></div>
+      <button type="button" class="splash-skip" id="splash-skip" data-i18n="splashSkip">Entrar ahora</button>
     </div>
+  </div>
 
-    <!-- 2. LOBBY INTERACTIVO CON LOGO SVG -->
-    <div id="lobby-screen" class="lobby-container hidden">
-        <div class="lobby-card glow-box">
-            <div class="lobby-logo">
-                <svg class="tamayo-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" class="logo-frame" />
-                    <path d="M25,30 H75 V42 H56 V75 H44 V42 H25 Z" class="logo-letter-t" />
-                    <circle cx="50" cy="18" r="4" class="logo-dot" />
-                </svg>
-                <h2>TAMAYO<span>DEV</span></h2>
-            </div>
-            
-            <p id="lbl-lobby-audio" class="lobby-subtitle">La experiencia suena mejor con audio.</p>
-            
-            <!-- BOTONES DE AUDIO -->
-            <div class="lobby-audio-actions">
-                <button id="btn-enter-sound" class="btn-lobby btn-glow-primary">
-                    <i class="fa-solid fa-volume-high"></i> <span id="lbl-sound-on">Entrar con sonido</span>
-                </button>
-                <button id="btn-enter-mute" class="btn-lobby btn-glow-secondary">
-                    <i class="fa-solid fa-volume-xmark"></i> <span id="lbl-sound-off">Entrar sin sonido</span>
-                </button>
-            </div>
-
-            <div class="lobby-divider"><span id="lbl-access-title">ACCESO A LA PLATAFORMA</span></div>
-
-            <!-- BOTONES DE AUTENTICACIÓN DIRECTA A DISCORD -->
-            <div class="lobby-auth-actions">
-                <button id="btn-lobby-login" class="btn-discord-gate">
-                    <i class="fa-brands fa-discord"></i> <span id="lbl-lobby-login">Iniciar Sesión con Discord</span>
-                </button>
-                <button id="btn-lobby-guest" class="btn-guest-gate">
-                    <span id="lbl-lobby-guest">Entrar como Invitado</span>
-                </button>
-            </div>
-        </div>
+  <!-- FONDO ANIMADO CON LA "T" MONUMENTAL -->
+  <div class="bg-t-stage" id="bg-t-stage" aria-hidden="true">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="bg-t-halo"></div>
+    <div class="bg-t-ring"></div>
+    <div class="bg-t-letter" id="bg-t-letter">T<span>.</span></div>
+    <div class="bg-particles">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
+  </div>
 
-    <!-- FONDO ANIMADO DE CHISPAS DE FUEGO -->
-    <canvas id="fire-particles-canvas"></canvas>
-    <div class="spotlight" id="spotlight"></div>
-
-    <!-- 3. BARRA SUPERIOR DE NAVEGACIÓN (CAPSULE) -->
-    <header class="header-capsule-wrapper">
-        <div class="header-capsule">
-            <div class="logo">
-                <svg class="tamayo-logo-nav" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" class="logo-frame" />
-                    <path d="M25,30 H75 V42 H56 V75 H44 V42 H25 Z" class="logo-letter-t" />
-                </svg>
-                <h2>TAMAYO<span>DEV</span></h2>
-            </div>
-            
-            <nav id="navMenu">
-                <ul>
-                    <li><a href="#inicio" class="nav-link active" id="nav-home"><i class="fa-solid fa-house"></i> HOME</a></li>
-                    <li><a href="#servicios" class="nav-link" id="nav-services"><i class="fa-solid fa-server"></i> SERVICIOS</a></li>
-                    <li><a href="#discord-community" class="nav-link" id="nav-discord"><i class="fa-brands fa-discord"></i> DISCORD</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-                <select id="lang-select">
-                    <option value="es">🇪🇸 ES</option>
-                    <option value="en">🇺🇸 EN</option>
-                    <option value="pt">🇧🇷 PT</option>
-                </select>
-
-                <div id="discord-auth-container">
-                    <button id="btn-discord-login-nav" class="btn-discord-nav">
-                        <i class="fa-brands fa-discord"></i> <span id="nav-user-label">LOGIN</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+  <div class="page-content">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="TamayoDev System inicio">
+        <span class="brand-mark">T<span>.</span></span>
+        <span class="brand-name">TAMAYO<span>DEV SYSTEM</span></span>
+      </a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <a href="#home" data-i18n="navHome">Inicio</a>
+        <a href="#services" data-i18n="navServices">Servicios</a>
+        <a href="#projects" data-i18n="navProjects">Proyectos</a>
+        <a href="#community" data-i18n="navCommunity">Comunidad</a>
+      </nav>
+      <div class="header-tools">
+        <select id="language" aria-label="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+        </select>
+        <a class="btn btn-discord btn-small" id="login-button" href="https://discord.gg/f5CVXqsHnb" target="_blank" rel="noopener">
+          <i class="fa-brands fa-discord"></i>
+          <span data-i18n="login">Acceso Discord</span>
+        </a>
+      </div>
     </header>
 
-    <!-- ÁREA PRINCIPAL DE CONTENIDO -->
-    <main class="content-area">
-        
-        <!-- HERO SECTION -->
-        <section id="inicio" class="hero">
-            <div class="hero-content floating-anim">
-                <span class="badge badge-fire" id="hero-badge"><i class="fa-solid fa-fire"></i> Arquitectura de Servidores & Web Dev</span>
-                <h1 id="hero-title">CREACIÓN DE SERVIDORES DE DISCORD & DESARROLLO WEB</h1>
-                <p id="hero-desc">Especialistas en la configuración avanzada de servidores de Discord, jerarquía de roles estilizados, bots interactivos e interfaces web de alto rendimiento.</p>
-                <div class="hero-buttons">
-                    <a href="#discord-community" class="btn-discord-hero" id="hero-btn-explore"><i class="fa-brands fa-discord"></i> Explorar Servidor Oficial</a>
-                    <a href="#servicios" class="btn-primary" id="hero-btn-plans"><i class="fa-solid fa-bolt"></i> Ver Servicios & Planes</a>
-                </div>
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">ESTUDIO DE DESARROLLO DIGITAL</span></div>
+          <h1>
+            <span data-i18n="heroLine1">CREAMOS</span><br>
+            <span class="gradient-text" data-i18n="heroLine2">EXPERIENCIAS</span><br>
+            <span data-i18n="heroLine3">DIGITALES.</span>
+          </h1>
+          <p data-i18n="heroDesc">Diseñamos comunidades, desarrollamos bots y construimos experiencias web modernas para proyectos que quieren destacar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">
+              <span data-i18n="explore">Explorar servicios</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button type="button" class="btn btn-whatsapp" data-quote-service="general">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span data-i18n="quoteWhatsapp">Cotizar por WhatsApp</span>
+            </button>
+            <a class="btn btn-ghost" href="https://discord.gg/f5CVXqsHnb" target="_blank" rel="noopener">
+              <i class="fa-brands fa-discord"></i>
+              <span data-i18n="join">Conocer comunidad</span>
+            </a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-avatars"><span>T</span><span>D</span><span>+</span></div>
+            <div>
+              <strong data-i18n="built">Hecho para creadores</strong>
+              <small data-i18n="builtSub">Ideas que se convierten en proyectos.</small>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- SERVICIOS Y PAQUETES ANIMADOS -->
-        <section id="servicios" class="services-section section">
-            <h2 class="section-title" id="services-title">NUESTROS SERVICIOS</h2>
-            <p class="section-sub" id="services-sub">Soluciones avanzadas para comunidades exclusivas y proyectos exigentes.</p>
-            
-            <div class="services-grid">
+        <div class="hero-visual">
+          <div class="visual-topline">
+            <span><i class="fa-solid fa-circle"></i> TAMAYODEV / SYSTEM</span>
+            <span>01 — 04</span>
+          </div>
+          <div class="visual-grid"></div>
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="core-logo"><span>T</span><small>DEV SYSTEM</small></div>
+          <div class="float-card card-code">
+            <span class="card-icon"><i class="fa-solid fa-code"></i></span>
+            <div><b>WEB DEVELOPMENT</b><small data-i18n="cardWebSub">Modern interfaces</small></div>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+          <div class="float-card card-discord">
+            <span class="card-icon"><i class="fa-brands fa-discord"></i></span>
+            <div><b>DISCORD SYSTEMS</b><small data-i18n="cardDiscordSub">Bots · Servers · Dashboards</small></div>
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div class="visual-caption">BUILD / CREATE / INNOVATE</div>
+        </div>
+        <div class="scroll-cue"><span></span> <span data-i18n="scrollCue">SCROLL TO EXPLORE</span></div>
+      </section>
 
-                <!-- Paquete 1 -->
-                <div class="card card-3d">
-                    <div class="card-glow"></div>
-                    <i class="fa-brands fa-discord card-icon icon-dc"></i>
-                    <h3 id="pkg1-title">Setup Discord Básico / Roleplay</h3>
-                    <p class="price" data-usd="20">$20 USD <span class="price-converted"></span></p>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg1-i1">Roles con tipografía cursiva/estilizada</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg1-i2">Canales estructurados (`║ Emoji ・ Nombre`)</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg1-i3">Permisos de seguridad y anti-raids</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg1-i4">Integración de bots públicos principales</span></li>
-                    </ul>
-                    <button class="btn-action-card btn-require-auth" onclick="interactuarServicio('Setup Discord Básico')"><span id="btn-hire-1">Contratar en Discord</span></button>
-                </div>
+      <section class="ticker" aria-label="Especialidades">
+        <div class="ticker-track">
+          <span>WEB DEVELOPMENT <b>✳</b></span>
+          <span>DISCORD SYSTEMS <b>✳</b></span>
+          <span>CUSTOM BOTS <b>✳</b></span>
+          <span>DIGITAL DESIGN <b>✳</b></span>
+          <span>WEB DEVELOPMENT <b>✳</b></span>
+          <span>DISCORD SYSTEMS <b>✳</b></span>
+        </div>
+      </section>
 
-                <!-- Paquete 2 (Destacado) -->
-                <div class="card card-3d featured pulse-border">
-                    <div class="card-glow"></div>
-                    <span class="badge-pop" id="badge-rec">RECOMENDADO</span>
-                    <i class="fa-solid fa-wand-magic-sparkles card-icon icon-dc"></i>
-                    <h3 id="pkg2-title">Pack VIP: Discord PRO + Web</h3>
-                    <p class="price" data-usd="50">$50 USD <span class="price-converted"></span></p>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg2-i1">Servidor de Discord full personalizado</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg2-i2">Landing Page Web con chispas de fuego</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg2-i3">Autenticación de usuarios vía Discord</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg2-i4">Reproductor de música (TAMAYO FM) & SFX</span></li>
-                    </ul>
-                    <button class="btn-action-card btn-require-auth" onclick="interactuarServicio('Pack VIP Discord PRO + Web')"><span id="btn-hire-2">Contratar en Discord</span></button>
-                </div>
+      <section class="section-wrap section-block" id="services">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">01 / WHAT WE DO</div>
+            <h2 data-i18n="servicesTitle">SOLUCIONES <span class="gradient-text">DIGITALES.</span></h2>
+          </div>
+          <p data-i18n="servicesDesc">Herramientas y experiencias creadas para impulsar tu comunidad o negocio.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card service-featured">
+            <div class="service-number">01</div>
+            <div class="service-icon"><i class="fa-brands fa-discord"></i></div>
+            <h3 data-i18n="service1">SERVIDORES DISCORD</h3>
+            <p data-i18n="service1Desc">Estructura profesional, roles, canales, permisos, seguridad y configuración completa para tu comunidad.</p>
+            <div class="service-tags"><span>SETUP</span><span>ROLEPLAY</span><span>COMMUNITY</span></div>
+            <button type="button" class="text-link btn-link" data-quote-service="discord_server">
+              <span data-i18n="more">Consultar servicio</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3 data-i18n="service2">BOTS A MEDIDA</h3>
+            <p data-i18n="service2Desc">Bots personalizados, automatizaciones, comandos, sistemas de moderación e integraciones.</p>
+            <div class="service-tags"><span>DISCORD.JS</span><span>AUTOMATION</span></div>
+            <button type="button" class="text-link btn-link" data-quote-service="custom_bot">
+              <span data-i18n="more">Consultar servicio</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div>
+            <h3 data-i18n="service3">DESARROLLO WEB</h3>
+            <p data-i18n="service3Desc">Páginas modernas, paneles de control y sitios adaptables a móviles, tablets y ordenadores.</p>
+            <div class="service-tags"><span>RESPONSIVE</span><span>UI / UX</span></div>
+            <button type="button" class="text-link btn-link" data-quote-service="web_dev">
+              <span data-i18n="more">Consultar servicio</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+          <article class="service-card">
+            <div class="service-number">04</div>
+            <div class="service-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3 data-i18n="service4">SISTEMAS Y DASHBOARDS</h3>
+            <p data-i18n="service4Desc">Paneles intuitivos para administrar proyectos, conectar servicios y organizar procesos.</p>
+            <div class="service-tags"><span>DASHBOARDS</span><span>INTEGRATIONS</span></div>
+            <button type="button" class="text-link btn-link" data-quote-service="systems_dashboard">
+              <span data-i18n="more">Consultar servicio</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+        </div>
+      </section>
 
-                <!-- Paquete 3 -->
-                <div class="card card-3d">
-                    <div class="card-glow"></div>
-                    <i class="fa-solid fa-code card-icon icon-dc"></i>
-                    <h3 id="pkg3-title">Bots a Medida & Sistemas Web</h3>
-                    <p class="price" id="pkg3-price">Cotización Personalizada</p>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg3-i1">Bots de Discord programados a medida</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg3-i2">Paneles de control y bases de datos</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg3-i3">Vinculación Web-Discord personalizada</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span id="pkg3-i4">Soporte prioritario post-entrega</span></li>
-                    </ul>
-                    <button class="btn-action-card btn-require-auth" onclick="interactuarServicio('Bot a Medida')"><span id="btn-hire-3">Solicitar Cotización</span></button>
-                </div>
-
+      <section class="project-section" id="projects">
+        <div class="section-wrap section-block">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">02 / SELECTED WORK</div>
+              <h2 data-i18n="projectsTitle">DISEÑADO PARA <span class="gradient-text">DESTACAR.</span></h2>
             </div>
-        </section>
+            <p data-i18n="projectsDesc">Cada proyecto tiene su propia identidad. Estas son algunas de las soluciones que podemos construir.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card project-large">
+              <div class="project-art art-discord">
+                <div class="mock-window">
+                  <div class="mock-bar"><i></i><i></i><i></i><span>COMMUNITY / CONTROL</span></div>
+                  <div class="mock-body">
+                    <div class="mock-sidebar"><b></b><b></b><b></b><b></b></div>
+                    <div class="mock-content">
+                      <div class="mock-title"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line short"></div>
+                      <div class="mock-panels"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+                <span class="art-label">DISCORD EXPERIENCE</span>
+              </div>
+              <div class="project-info">
+                <div><small>01 / COMMUNITY</small><h3 data-i18n="project1">Comunidades digitales</h3></div>
+                <span class="round-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art art-web">
+                <div class="web-symbol">T<span>.</span></div>
+                <div class="web-lines"><i></i><i></i><i></i></div>
+                <span class="art-label">WEB INTERFACE</span>
+              </div>
+              <div class="project-info">
+                <div><small>02 / WEB</small><h3 data-i18n="project2">Experiencias web</h3></div>
+                <span class="round-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art art-bot">
+                <i class="fa-solid fa-terminal"></i>
+                <div class="terminal-lines">
+                  <span> &gt; system.init()</span>
+                  <span> &gt; modules.loaded</span>
+                  <span> &gt; ready_to_build_</span>
+                </div>
+                <span class="art-label">CUSTOM AUTOMATION</span>
+              </div>
+              <div class="project-info">
+                <div><small>03 / SYSTEMS</small><h3 data-i18n="project3">Bots y automatizaciones</h3></div>
+                <span class="round-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-        <!-- COMUNIDAD Y ACCESO A DISCORD -->
-        <section id="discord-community" class="discord-section section">
-            <div class="discord-box card-3d glow-discord">
-                <div class="discord-icon-wrapper">
-                    <i class="fa-brands fa-discord main-icon-glow"></i>
-                </div>
-                <h2 id="comm-title">COMUNIDAD OFICIAL DE DISCORD</h2>
-                <p id="comm-desc">El centro principal para realizar tus pedidos, recibir soporte técnico, ver los avances de desarrollo y conectar con otros creadores.</p>
-                <div class="discord-action">
-                    <a href="https://discord.gg/f5CVXqsHnb" id="btn-join-discord-main" target="_blank" class="btn-discord-join btn-require-auth">
-                        <i class="fa-solid fa-right-to-bracket"></i> <span id="btn-join-text">Entrar al Servidor de Discord</span>
-                    </a>
-                </div>
-                <p id="guest-warning" class="guest-msg hidden"><i class="fa-solid fa-lock"></i> <span id="warn-guest-text">Debes iniciar sesión con Discord en la web para habilitar el acceso directo.</span></p>
+      <section class="section-wrap section-block process-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">03 / HOW WE WORK</div>
+            <h2 data-i18n="processTitle">DE LA IDEA AL <span class="gradient-text">RESULTADO.</span></h2>
+          </div>
+          <p data-i18n="processDesc">Un proceso claro para convertir lo que imaginas en una solución funcional.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step"><span>01</span><i class="fa-regular fa-comments"></i><h3 data-i18n="step1">HABLAMOS</h3><p data-i18n="step1Desc">Conocemos tu idea y lo que necesitas.</p></div>
+          <div class="process-step"><span>02</span><i class="fa-solid fa-pen-ruler"></i><h3 data-i18n="step2">DISEÑAMOS</h3><p data-i18n="step2Desc">Definimos estructura, estilo y funciones.</p></div>
+          <div class="process-step"><span>03</span><i class="fa-solid fa-code"></i><h3 data-i18n="step3">DESARROLLAMOS</h3><p data-i18n="step3Desc">Construimos y probamos tu proyecto.</p></div>
+          <div class="process-step"><span>04</span><i class="fa-solid fa-rocket"></i><h3 data-i18n="step4">ENTREGAMOS</h3><p data-i18n="step4Desc">Te entregamos una solución lista para usar.</p></div>
+        </div>
+      </section>
+
+      <section class="community-section" id="community">
+        <div class="section-wrap community-box">
+          <div class="community-glow"></div>
+          <div class="community-copy">
+            <div class="eyebrow">04 / JOIN THE NETWORK</div>
+            <h2 data-i18n="communityTitle">TU PRÓXIMO PROYECTO<br><span class="gradient-text">COMIENZA AQUÍ.</span></h2>
+            <p data-i18n="communityDesc">Únete a nuestra comunidad para solicitar servicios, recibir soporte y conocer las novedades de TamayoDev System.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://discord.gg/f5CVXqsHnb" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i><span data-i18n="joinDiscord">Unirme a Discord</span></a>
+              <button type="button" class="btn btn-whatsapp" data-quote-service="general"><i class="fa-brands fa-whatsapp"></i><span data-i18n="quoteWhatsapp">Cotizar por WhatsApp</span></button>
             </div>
-        </section>
+          </div>
+          <div class="community-emblem"><i class="fa-brands fa-discord"></i><span>COMMUNITY<br>ONLINE</span><b></b></div>
+        </div>
+      </section>
 
+      <section class="section-wrap contact-strip" id="contact">
+        <div>
+          <div class="eyebrow">LET'S BUILD SOMETHING</div>
+          <h2 data-i18n="contactTitle">¿TIENES UNA IDEA?</h2>
+          <p data-i18n="contactDesc">Cuéntanos qué quieres crear y trabajemos en ello — por WhatsApp directo o en nuestra comunidad de Discord.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-whatsapp" data-quote-service="general">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span data-i18n="startProjectWhatsapp">Cotizar por WhatsApp</span>
+          </button>
+          <a class="btn btn-primary" href="https://discord.gg/f5CVXqsHnb" target="_blank" rel="noopener">
+            <i class="fa-brands fa-discord"></i>
+            <span data-i18n="startProject">Ir a Discord</span>
+          </a>
+        </div>
+      </section>
     </main>
 
-    <!-- REPRODUCTOR FLOTANTE (TAMAYO FM) -->
-    <div class="music-player-container">
-        <audio id="bg-music" loop preload="auto">
-            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=cyberpunk-2099-10701.mp3" type="audio/mpeg">
-        </audio>
-        
-        <div class="music-controls" id="musicToggle" title="Reproducir / Pausar Música">
-            <div class="equalizer-bars">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <i class="fa-solid fa-play" id="musicIcon"></i>
-            <span class="music-text">TAMAYO FM</span>
-        </div>
-    </div>
-
-    <!-- BOTÓN FLOTANTE RÁPIDO A DISCORD -->
-    <div class="floating-buttons">
-        <a href="https://discord.gg/f5CVXqsHnb" target="_blank" class="discord-float btn-require-auth" title="Servidor de Discord">
-            <i class="fa-brands fa-discord"></i>
+    <footer class="site-footer">
+      <div class="section-wrap footer-inner">
+        <a class="brand" href="#home">
+          <span class="brand-mark">T<span>.</span></span>
+          <span class="brand-name">TAMAYO<span>DEV SYSTEM</span></span>
         </a>
-    </div>
-
-    <!-- FOOTER -->
-    <footer>
-        <p id="footer-text">&copy; 2026 TamayoDev. Todos los derechos reservados. Especialistas en Discord & Web Development.</p>
+        <p data-i18n="footer">© 2026 TamayoDev System. Todos los derechos reservados.</p>
+        <div class="footer-social">
+          <a href="#" id="footer-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://discord.gg/f5CVXqsHnb" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="#home" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+      </div>
     </footer>
+  </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+  <!-- MODAL DE COTIZACIÓN DIRECTA (WHATSAPP + DISCORD) -->
+  <div class="quote-modal" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" hidden>
+    <div class="quote-backdrop" id="quote-backdrop"></div>
+    <div class="quote-dialog">
+      <button type="button" class="quote-close" id="quote-close" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="eyebrow"><span class="live-dot"></span><span data-i18n="modalEyebrow">COTIZACIÓN RÁPIDA</span></div>
+      <h3 id="quote-modal-title" data-i18n="modalTitle">INICIA TU <span class="gradient-text">PROYECTO.</span></h3>
+      <p class="quote-subtitle" data-i18n="modalSubtitle">Elige el servicio y envíanos tu idea directo por WhatsApp sin necesidad de tener Discord.</p>
+
+      <form id="quote-form" class="quote-form">
+        <label class="quote-field">
+          <span data-i18n="fieldService">Servicio que necesitas</span>
+          <select id="quote-service-select">
+            <option value="web_dev" data-i18n="optWeb">Desarrollo Web (Negocios / Portafolios / Landings)</option>
+            <option value="discord_server" data-i18n="optDiscord">Servidores Discord (Setup / Roleplay / Comunidad)</option>
+            <option value="custom_bot" data-i18n="optBot">Bots a Medida (Discord.js / Automatización)</option>
+            <option value="systems_dashboard" data-i18n="optDashboard">Sistemas y Dashboards</option>
+            <option value="general" data-i18n="optOther">Otro proyecto digital</option>
+          </select>
+        </label>
+
+        <label class="quote-field">
+          <span data-i18n="fieldName">Tu nombre o negocio</span>
+          <input type="text" id="quote-name" data-i18n-placeholder="phName" placeholder="Ej. Carlos / Tienda El Sol" maxlength="80">
+        </label>
+
+        <label class="quote-field">
+          <span data-i18n="fieldDetails">Cuéntanos brevemente tu idea</span>
+          <textarea id="quote-details" rows="3" data-i18n-placeholder="phDetails" placeholder="Ej. Necesito una página web para mostrar mis productos y recibir pedidos..." maxlength="400"></textarea>
+        </label>
+
+        <div class="quote-actions">
+          <a href="#" id="send-whatsapp-btn" class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span data-i18n="btnSendWhatsapp">Enviar por WhatsApp</span>
+          </a>
+          <a href="https://discord.gg/f5CVXqsHnb" class="btn btn-ghost" target="_blank" rel="noopener">
+            <i class="fa-brands fa-discord"></i>
+            <span data-i18n="btnGoDiscord">Prefiero Discord</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
